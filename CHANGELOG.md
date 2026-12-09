@@ -6,6 +6,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [v0.3.2] - 2026-12-09
+
 ### Fixed
 - `/metrics` no longer fails with "metrics output did not fit" when many games are installed. The response buffer is 256 KB (was 64 KB), enough for more than 100 games in ShadowMountPlus. Reported by a user with 112 games.
 
