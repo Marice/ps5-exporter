@@ -97,9 +97,11 @@ int http_serve(int port, http_handler_t handler, volatile int* stop)
 		return -1;
 	}
 
-	/* The metrics page is a few KB; 64 KB leaves room for many games.
-	   Shared across requests: the loop handles one request at a time. */
-	static char body[64 * 1024];
+	/* The metrics page is 64 KB without a game and grows with each installed game
+	   (about 290 bytes per game in ShadowMountPlus, plus its processes while a game runs).
+	   256 KB leaves room for well over 100 games. Shared across requests: the loop
+	   handles one request at a time. */
+	static char body[256 * 1024];
 	static char header[256];
 	static char req[8192];
 	int consecutive_errors = 0;
